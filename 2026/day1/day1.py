@@ -1,15 +1,13 @@
-def main():
+def main(text_input):
     bloo = {}
-    # with open('day1_input_test.txt') as file:
-    with open('day1_input.txt') as file:
-        for line in file:
-            line = line.strip()
-            if line not in bloo:
-                bloo[line] = 1
-            else:
-                bloo[line] += 1
-            # print(line)
-    print(bloo)
+    for line in text_input:
+        line = line
+        if line not in bloo:
+            bloo[line] = 1
+        else:
+            bloo[line] += 1
+        # print(line)
+    # print(bloo)
 
     max = [(0,0),(0,0),(0,0)]
     # print(max[0][1])
@@ -25,23 +23,21 @@ def main():
             max[2] = (k,v)
 
     total = int(max[0][0]) * int(max[1][0]) * int(max[2][0])
-    print(max[0][0])
-    print(max[1][0])
-    print(max[2][0])
+    # print(max[0][0])
+    # print(max[1][0])
+    # print(max[2][0])
     print('total : ' + str(total))
 
-def main_2():
+def main_2(text_input):
     bloo = {}
-    # with open('day1_input_test.txt') as file:
-    with open('day1_input.txt') as file:
-        for line in file:
-            line = int(line.strip())
-            if line not in bloo:
-                bloo[line] = 1
-            else:
-                bloo[line] += 1
-            # print(line)
-    print(bloo)
+    for line in text_input:
+        line = line
+        if line not in bloo:
+            bloo[line] = 1
+        else:
+            bloo[line] += 1
+        # print(line)
+    # print(bloo)
 
     max = [(0,9999999999),(0,9999999999),(0,9999999999)]
     # print(max[0][1])
@@ -56,16 +52,22 @@ def main_2():
         elif v < max[2][1]:
             max[2] = (k,v)
 
-    total = max[0][0] * max[1][0] * max[2][0]
-    print(max[0][0])
-    print(max[1][0])
-    print(max[2][0])
+    total = int(max[0][0]) * int(max[1][0]) * int(max[2][0])
+    # print(max[0][0])
+    # print(max[1][0])
+    # print(max[2][0])
     print('total : ' + str(total))
             
-from datetime import datetime
-startTime = datetime.now()
+### read before timing
+with open('day1_input_test.txt') as file:
+    test = [l.strip() for l in file.readlines()]
+with open('day1_input.txt') as file:
+    real = [l.strip() for l in file.readlines()]
 
-# main()
-main_2()
+from time import perf_counter
+startTime = perf_counter()
 
-print(f"{(datetime.now() - startTime).microseconds / 1000} ms")
+main(real)
+main_2(real)
+
+print(f"{(perf_counter() - startTime) * 1000:.3f} ms")

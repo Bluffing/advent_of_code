@@ -1,25 +1,28 @@
-def main():
+def main(text_input):
     counter = 0
-    # with open('dayxz_input_test.txt') as file:
-    with open('dayxz_input.txt') as file:
-        for line in file:
-            line = line.strip()
-            print(line)
+    for line in text_input:
+        print(line)
     print(counter)
 
-def main_2():
+def main_2(text_input):
     counter = 0
-    # with open('dayxz_input_test.txt') as file:
-    with open('dayxz_input.txt') as file:
-        for line in file:
-            line = line.strip()
-            print(line)
+    for line in text_input:
+        print(line)
     print(counter)
             
-from datetime import datetime
-startTime = datetime.now()
+### read before timing
+with open('dayxz_input_test.txt') as file:
+    test = [l.strip() for l in file.readlines()]
+with open('dayxz_input.txt') as file:
+    real = [l.strip() for l in file.readlines()]
 
-main()
-# main_2()
+from time import perf_counter
+startTime = perf_counter()
 
-print(f"{(datetime.now() - startTime).microseconds / 1000} ms")
+# main(test)
+# main_2(test)
+
+main(real)
+main_2(real)
+
+print(f"{(perf_counter() - startTime) * 1000:.3f} ms")
