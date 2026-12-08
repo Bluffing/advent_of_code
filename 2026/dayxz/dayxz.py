@@ -19,10 +19,10 @@ with open('dayxz_input.txt') as file:
 from time import perf_counter
 startTime = perf_counter()
 
-# main(test)
+main(test)
 # main_2(test)
 
-main(real)
-main_2(real)
+# main(real)
+# main_2(real)
 
 print(f"{(perf_counter() - startTime) * 1000:.3f} ms")
